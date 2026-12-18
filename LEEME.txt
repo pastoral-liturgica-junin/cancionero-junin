@@ -1,46 +1,23 @@
-# Cancionero Junín — Version 9 Finale
+CANCIONERO DE JUNÍN — VERSIÓN 10 FINAL
 
-Application web progressive (PWA) pour Nuestra Señora de las Nieves y Laura Vicuña, Junín de los Andes.
+INSTALACIÓN / PUBLICACIÓN
+1. Descomprimir todo el ZIP en la raíz del repositorio de GitHub Pages (mantener juntos todos los archivos).
+2. Confirmar que GitHub Pages publica la rama/carpeta correcta.
+3. Abrir el sitio con Internet una vez; luego puede utilizarse sin conexión tras la caché inicial.
 
-## Fichiers
-- `index.html`, `style.css`, `app.js` : interface et fonctions.
-- `canciones.json` : 1 238 fiches distinctes des trois recueils.
-- `sw.js` : cache hors ligne ; `canciones.json` est actualisé en mode Network First.
-- `manifest.json`, `icon-512.png` : installation Android.
-- `banner-junin.jpg`, `parroquia.jpg` : les deux autres visuels fournis.
-- `AUDIT-JUNIN-V9.txt` : bilan détaillé de la version.
+MISAS OFICIALES (misas.json)
+Este archivo lo editan únicamente las personas con permisos en GitHub. No contiene horarios inventados: comienza vacío. Para publicar celebraciones, editar el arreglo celebrations, por ejemplo:
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-18",
+  "celebrations": [
+    {"title":"Misa dominical", "day":"Domingo", "time":"11:00", "place":"Templo parroquial", "notes":""}
+  ]
+}
+Guardar y subir el cambio a GitHub. La aplicación consulta misas.json con estrategia Network First y conserva la última versión disponible para uso sin conexión.
 
-## Fonctions
-- Recherche tolérante aux accents, à la casse, à ñ/n, ¿ et ¡ ; priorité aux numéros Junín, puis autres numéros, titres et paroles.
-- Favoris, filtres par recueil et moment liturgique.
-- Liens `related` entre fiches de recueils différents lorsque le titre est identique ou très proche. Les fiches ne sont jamais fusionnées.
-- Bouton guitare rapide ; affichage/masquage des accords ChordPro, transposition d'un demi-ton vers le haut/bas et notation Do Re Mi / C D E.
-- Plusieurs listes de messe nommées, conservées dans `localStorage`, réordonnables.
-- Partage WhatsApp avec texte et lien magique `?misa=`, import par lien ou collage d'un message tel que `Junín: 14, 41, 102`.
-- Audio MP3 si le champ `audio` est présent ; badge Cejilla si le champ `cejilla` est présent.
-- Défilement automatique Play/Pause, vitesse réglable, taille du texte, mode sombre et Wake Lock (selon le navigateur).
-- Interface espagnole par défaut, option française.
-- Signalement d'erreur configurable.
+IMÁGENES
+Se conservaron las proporciones y encuadres originales; las imágenes WebP proporcionadas se convirtieron a JPEG sin recorte ni redimensionamiento. icon-512.png se redimensionó a 512 x 512.
 
-## Configurer les signalements
-Au début de `app.js`, compléter l'une des valeurs :
-- `whatsappNumber`: numéro international sans `+`, espace ni tiret ; ou
-- `email`: adresse de réception.
-Ne laissez pas les deux vides si vous souhaitez recevoir les signalements.
-
-## Installer / publier gratuitement avec GitHub Pages
-1. Décompressez ce ZIP.
-2. Créez un dépôt GitHub public, par exemple `cancionero-junin`.
-3. Téléversez **tous les fichiers et dossiers** à la racine du dépôt (pas le ZIP).
-4. Dans **Settings → Pages**, choisissez **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis enregistrez.
-5. Ouvrez l'adresse publiée dans Chrome sur Android avec Internet.
-6. Choisissez **Installer l'application** ou **Ajouter à l'écran d'accueil**.
-7. Ouvrez l'application une première fois en ligne pour télécharger le catalogue ; ensuite testez le mode avion.
-
-## Alternative Netlify
-Déposez le ZIP décompressé sur https://app.netlify.com/drop.
-
-## Limites éditoriales à connaître
-Les 1 238 fiches sont des entrées provenant de trois recueils, et non 1 238 chants uniques. Les paroles et accords des imports ont été extraits automatiquement ; une relecture musicale humaine reste nécessaire avant usage liturgique. Les accords OCR atypiques ne sont pas devinés. Les fiches Junín n'ont pas encore d'accords ChordPro dans ce catalogue. Les titres et paroles restent dans leur langue source, même lorsque l'interface française est sélectionnée.
-
-Aucun MP3 n'est fourni dans cette archive : le lecteur n'apparaît que pour les fiches auxquelles un fichier audio local est ensuite associé.
+CATÁLOGO
+canciones.json se conserva sin modificar desde V9: 1.238 fichas.

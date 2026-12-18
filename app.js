@@ -1,7 +1,7 @@
 // Contacto para reportes: completá whatsappNumber (formato internacional sin +) o email.
-const CONFIG={whatsappNumber:"",email:"",dataFile:"canciones.json"};
+const CONFIG={whatsappNumber:"",email:"",dataFile:"canciones.json",massesFile:"misas.json"};
 const $=s=>document.querySelector(s);
-let db={books:[],moments:[],songs:[]},current=null,wake=null,scrollTimer=null,favoritesOnly=false,transpose=0,massData=[];
+let db={books:[],moments:[],songs:[]},current=null,wake=null,scrollTimer=null,favoritesOnly=false,transpose=0,massData=[],officialMassData={celebrations:[]},parishSlideIndex=0;
 const norm=s=>String(s??"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ñ/g,"n").replace(/[¿¡?!.,;:#()"'“”]/g," ").replace(/\s+/g," ").trim();
 const tr=(es,fr)=>localStorage.getItem("language")==="fr"?(fr||es):es;
 function saved(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
@@ -16,8 +16,25 @@ function activeMass(){if(!massData.length)initMasses();return massData.find(x=>x
 async function loadData(){
  try{let r=await fetch(CONFIG.dataFile,{cache:"no-store"});if(!r.ok)throw Error("HTTP");db=await r.json();put("cancionero-data",db)}
  catch(e){db=saved("cancionero-data",db);if(!db.songs.length)$("#songList").textContent=tr("No se pudo cargar el catálogo. Conectate una vez para la primera carga.","Catalogue indisponible. Connectez-vous une première fois.")}
- buildFilters();renderList();initMasses();renderMass();importMagicLink();
+ buildFilters();renderList();initMasses();renderMass();importMagicLink();loadOfficialMasses();
 }
+async function loadOfficialMasses(){
+ const host=$("#officialMasses");if(!host)return;
+ try{const r=await fetch(CONFIG.massesFile,{cache:"no-store"});if(!r.ok)throw Error("HTTP");officialMassData=await r.json();put("official-masses-cache",officialMassData);}
+ catch(e){officialMassData=saved("official-masses-cache",{celebrations:[]});}
+ renderOfficialMasses();
+}
+function renderOfficialMasses(){
+ const host=$("#officialMasses");if(!host)return;host.innerHTML="";
+ const list=Array.isArray(officialMassData)?officialMassData:(officialMassData.celebrations||[]);
+ if(!list.length){host.innerHTML=`<p class="muted">${tr("No hay celebraciones publicadas por el momento.","Aucune célébration n’est publiée pour le moment.")}</p>`;return}
+ list.forEach(m=>{const card=document.createElement("article");card.className="officialMass";const title=document.createElement("strong");title.textContent=m.title||m.name||"Misa";card.append(title);const detail=document.createElement("div");detail.textContent=[m.day,m.date,m.time,m.place,m.notes].filter(Boolean).join(" · ");card.append(detail);host.append(card)});
+}
+const parishSlides=["parroquia.jpg","parroquia-2.jpg","parroquia-3.jpg","parroquia-4.jpg"];
+function showParishSlide(i){parishSlideIndex=(i+parishSlides.length)%parishSlides.length;const img=$("#parishSlide");if(img){img.src=parishSlides[parishSlideIndex];$("#slideCount").textContent=`${parishSlideIndex+1} / ${parishSlides.length}`}}
+$("#parishPrev").onclick=()=>showParishSlide(parishSlideIndex-1);$("#parishNext").onclick=()=>showParishSlide(parishSlideIndex+1);
+function chooseSanctuaryBackground(){const pics=["fondo-1.jpg","fondo-2.jpg","fondo-3.jpg"];const chosen=pics[Math.floor(Math.random()*pics.length)];document.body.style.setProperty("--sanctuary-bg",`url("${chosen}")`)}
+chooseSanctuaryBackground();
 function buildFilters(){
  let m=$("#momentFilter"),b=$("#bookFilter");m.innerHTML=`<option value="">${tr("Todos los momentos","Tous les moments")}</option>`;
  [...new Set([...(db.moments||[]),...db.songs.flatMap(s=>s.momentos||[])])].sort().forEach(x=>m.add(new Option(x,x)));
@@ -65,11 +82,11 @@ function sourcePriority(s){return Math.min(9,...(s.sources||[]).map(x=>Number(x.
 function titleNumber(s){let x=(s.sources||[]).find(x=>x.bookId==="junin")||(s.sources||[])[0];return Number(x?.number)||99999}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function openSong(id){
- stopScroll();current=db.songs.find(s=>s.id===id);if(!current)return;
+ stopScroll();current=db.songs.find(s=>s.id===id);if(!current)return;window.scrollTo({top:0,behavior:"instant"});
  $("#songList").hidden=true;let v=$("#songView");v.hidden=false;transpose=0;
  let show=localStorage.getItem("showChords")==="true",songHasChords=(current.sections||[]).some(s=>/\[[^\]]+\]/.test(s.text||""))||!!current.chords?.text,html=`<button id="back">← ${tr("Volver","Retour")}</button><h2>${esc(current.title)}</h2><div class="badges">${(current.sources||[]).map(x=>`<span class="badge">${esc(x.book)} #${esc(x.number)}</span>`).join("")}</div>`;
  html+=`<div class="songActions"><button id="quickChords" class="secondary" ${songHasChords?"":"disabled title=\"No hay acordes registrados para esta ficha\""}>🎸 ${tr("Acordes","Accords")} ${show?"✓":"○"}</button><button id="fav">${saved("favorites",[]).includes(id)?"★ Favorito":"☆ Favorito"}</button><button id="addMass">＋ ${tr("Lista de Misa","Liste de messe")}</button><button id="fontDown">A−</button><button id="fontUp">A＋</button></div>`;
- for(let s of current.sections||[])html+=`<div class="${s.type==="chorus"?"chorus":"verse"}">${s.label?`<strong>${esc(s.label)}</strong>\n`:""}${esc(s.text)}</div>`;
+ for(let s of current.sections||[])html+=`<div class="${s.type==="chorus"?"chorus":"verse"}">${s.label?`<strong>${esc(s.label)}</strong>\n`:""}${renderChordText(s.text,transpose,localStorage.getItem("notation")||"latin",show)}</div>`;
  if(current.audio)html+=`<audio controls preload="none" src="${esc(current.audio)}"></audio>`;
  if(songHasChords)html+=`<section class="panel"><div id="chordArea" ${show?"":"hidden"}><div class="songActions"><button id="transposeDown">−1</button><button id="transposeUp">＋1</button><label>${tr("Notación","Notation")} <select id="notationSong"><option value="latin">Do Re Mi</option><option value="american">C D E</option></select></label></div>${current.cejilla?`<span class="badge">Cejilla ${esc(current.cejilla)}</span>`:""}</div></section>`;
  html+=`<div class="songActions"><button id="auto">▶ ${tr("Auto-scroll","Défilement auto")}</button><label>${tr("Velocidad","Vitesse")} <input id="speed" type="range" min="1" max="5" value="${saved("scrollSpeed",2)}"></label><button id="report" class="small">${tr("¿Un error en la letra o acordes?","Une erreur dans les paroles ou accords ?")}</button></div>`;
