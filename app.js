@@ -82,7 +82,7 @@ function sourcePriority(s){return Math.min(9,...(s.sources||[]).map(x=>Number(x.
 function titleNumber(s){let x=(s.sources||[]).find(x=>x.bookId==="junin")||(s.sources||[])[0];return Number(x?.number)||99999}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function openSong(id){
- stopScroll();current=db.songs.find(s=>s.id===id);if(!current)return;window.scrollTo({top:0,behavior:"instant"});
+ stopScroll();current=db.songs.find(s=>s.id===id);if(!current)return;
  $("#songList").hidden=true;let v=$("#songView");v.hidden=false;transpose=0;
  let show=localStorage.getItem("showChords")==="true",songHasChords=(current.sections||[]).some(s=>/\[[^\]]+\]/.test(s.text||""))||!!current.chords?.text,html=`<button id="back">← ${tr("Volver","Retour")}</button><h2>${esc(current.title)}</h2><div class="badges">${(current.sources||[]).map(x=>`<span class="badge">${esc(x.book)} #${esc(x.number)}</span>`).join("")}</div>`;
  html+=`<div class="songActions"><button id="quickChords" class="secondary" ${songHasChords?"":"disabled title=\"No hay acordes registrados para esta ficha\""}>🎸 ${tr("Acordes","Accords")} ${show?"✓":"○"}</button><button id="fav">${saved("favorites",[]).includes(id)?"★ Favorito":"☆ Favorito"}</button><button id="addMass">＋ ${tr("Lista de Misa","Liste de messe")}</button><button id="fontDown">A−</button><button id="fontUp">A＋</button></div>`;
