@@ -1,0 +1,52 @@
+CANCIONERO DE JUNÍN — VERSION 9 FINALE
+Bilan de catalogue, rapprochements et interface
+
+CATALOGUE
+- 1 238 fiches conservées séparément : Junín 432, MAESTRO 2010 337, Canto con Voz 469.
+- Identifiants uniques et préfixés par recueil.
+- Métadonnées de recueils dédoublonnées et uniformisées.
+
+LIENS ENTRE VERSIONS
+- 398 paires avec titre identique après normalisation (accents, casse et ponctuation ignorés).
+- 32 paires supplémentaires avec similarité de titre >= 0,90.
+- Total : 430 paires liées, soit 860 liens directionnels.
+- Les fiches restent distinctes. Un titre identique/proche ne garantit pas une même mélodie, tonalité ou version des paroles.
+- Les boutons ouvrent la fiche liée et affichent le recueil et le numéro source.
+
+ACCORDS ET TRANSFORMATION
+- Accords ChordPro déjà présents dans le texte des sections : Junín 0/432 fiches, MAESTRO 2010 336/337, Canto con Voz 446/469.
+- Les accords intégrés aux paroles sont affichés/masqués par le bouton rapide 🎸 et par le réglage général.
+- Transposition +/- un demi-ton et bascule Do Re Mi / C D E activées sur les balises reconnues.
+- Les balises vides sont masquées. Les formes OCR atypiques restent visibles sans correction automatique risquée.
+- Le catalogue Junín ne comporte pas encore d'accords ChordPro pour ses 432 fiches ; le bouton est donc désactivé sur ces fiches.
+- Cejilla et audio apparaissent uniquement lorsqu'une donnée existe dans la fiche.
+
+INTERFACE ET FONCTIONS
+- Plusieurs listes de messe nommées, sauvegardées dans localStorage, sélectionnables, renommables, supprimables et réordonnables.
+- Partage WhatsApp : nom de la liste, titres, références de recueil et lien magique ?misa=.
+- Import par lien magique et import manuel de texte WhatsApp, notamment « Junín: 14, 41, 102 ».
+- Recherche sans distinction d'accents, de casse, ñ/n, ¿ et ¡ ; priorité numéro Junín, autres numéros, titre, puis paroles.
+- Favoris depuis l'accueil, réglage de taille de texte, mode sombre, Wake Lock, auto-scroll Play/Pause et vitesse.
+- Signalement d'erreur configurable au début de app.js (WhatsApp ou e-mail).
+- Espagnol par défaut et option d'interface française.
+- Service Worker : shell mis en cache, canciones.json en Network First avec repli hors ligne.
+- PWA avec manifeste et icône Android.
+
+VISUELS FOURNIS
+- icon-512.png : 512 x 512.
+- banner-junin.jpg : bannière redimensionnée et optimisée.
+- parroquia.jpg : photo paroissiale redimensionnée et optimisée.
+- Le poème déjà présent dans la fiche « La parroquia » est conservé.
+
+LIMITES À CONNAÎTRE
+- Les 1 238 fiches sont des entrées de recueils, pas 1 238 chants uniques.
+- Les 806 imports n'ont pas été relus intégralement par un musicien. La segmentation strophe/refrain, les paroles et les accords extraits automatiquement doivent être vérifiés avant usage liturgique.
+- Les accords OCR atypiques ne sont pas devinés ni corrigés sans preuve.
+- L'option française traduit les commandes principales de l'interface ; les titres et paroles restent dans leur langue d'origine.
+- L'application n'inclut pas de MP3 : le lecteur apparaît seulement si une fiche reçoit un champ audio.
+
+TESTS TECHNIQUES
+- JSON relu et analysé avec succès.
+- app.js vérifié avec node --check.
+- Dimensions des trois visuels contrôlées.
+- Archive ZIP ouverte et contenu vérifié après création.

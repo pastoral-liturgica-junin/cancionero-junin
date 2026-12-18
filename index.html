@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b35"><meta name="description" content="Cancionero parroquial de Junín de los Andes">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Cancionero Junín</title>
+</head>
+<body>
+<header class="hero">
+  <img class="banner" src="banner-junin.jpg" alt="">
+  <div class="heroText"><h1>Cancionero Junín</h1><p>Nuestra Señora de las Nieves y Laura Vicuña</p></div>
+  <div class="heroButtons"><button id="favoritesBtn" class="ghost">★ Favoritos</button><button id="aboutBtn" class="ghost">La parroquia</button></div>
+</header>
+<main>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Buscar por número, título o frase..." aria-label="Buscar">
+    <div class="filters">
+      <select id="momentFilter"><option value="">Todos los momentos</option></select>
+      <select id="bookFilter"><option value="">Todos los cancioneros</option></select>
+      <button id="settingsBtn">Ajustes</button>
+    </div>
+  </section>
+  <section id="songList" class="songList" aria-live="polite"></section>
+  <section id="songView" hidden></section>
+  <section id="aboutView" hidden class="panel">
+    <img src="parroquia.jpg" alt="Nuestra parroquia Nuestra Señora de las Nieves y Laura Vicuña" class="parishPhoto">
+    <h2>Nuestra parroquia</h2><p>Nuestra Señora de las Nieves y Laura Vicuña · Junín de los Andes, Neuquén, Argentina.</p>
+    <h3>Poema del P. Julián Zini</h3>
+    <p>“Nosotros que llevamos la boca florecida,<br>por decir cosas bellas y cantar al amor,<br>nosotros que heredamos la voz enronquecida,<br>de lo que ya cantaron con su fibra mejor...”</p>
+    <button id="backFromAbout">Volver al cancionero</button>
+  </section>
+  <section id="settingsView" hidden class="panel">
+    <h2>Ajustes</h2>
+    <label>Idioma <select id="language"><option value="es">Español</option><option value="fr">Français</option></select></label>
+    <label><input type="checkbox" id="darkMode"> Modo oscuro</label>
+    <label><input type="checkbox" id="wakeLock"> Mantener pantalla encendida</label>
+    <label><input type="checkbox" id="showChords"> Mostrar acordes por defecto</label>
+    <label>Notación de acordes <select id="notation"><option value="latin">Do Re Mi</option><option value="american">C D E</option></select></label>
+    <p><button id="closeSettings">Cerrar</button></p>
+  </section>
+  <section id="massView" class="panel">
+    <h2>Listas de Misa</h2>
+    <div class="massControls"><select id="massSelect" aria-label="Seleccionar lista"></select><button id="newMass">＋ Nueva lista</button><button id="renameMass">Renombrar</button><button id="deleteMass" class="danger">Eliminar</button></div>
+    <p id="massName" class="muted"></p>
+    <ol id="massList"></ol>
+    <div class="songActions"><button id="shareMass">Compartir por WhatsApp</button><button id="importMassBtn" class="secondary">Importar lista</button></div>
+    <div id="importArea" hidden><label>Pegá aquí el mensaje de WhatsApp o la lista de números</label><textarea id="importText" rows="3" placeholder="Junín: 14, 41, 102"></textarea><button id="doImport">Importar lista</button></div>
+  </section>
+</main>
+<footer>Funciona sin conexión después de la primera carga. <span id="offlineStatus"></span></footer>
+<script src="app.js"></script>
+</body></html>
